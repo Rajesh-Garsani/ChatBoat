@@ -1,0 +1,44 @@
+Metadata-Version: 2.4
+Name: distributed-crawler-platform
+Version: 1.0.0
+Summary: Policy-respecting distributed web crawler and OpenSearch indexing platform
+Requires-Python: >=3.12
+Requires-Dist: fastapi<1.0,>=0.115
+Requires-Dist: uvicorn[standard]<1.0,>=0.32
+Requires-Dist: sqlalchemy[asyncio]<3.0,>=2.0.36
+Requires-Dist: asyncpg<1.0,>=0.30
+Requires-Dist: aiosqlite<1.0,>=0.20
+Requires-Dist: alembic<2.0,>=1.14
+Requires-Dist: pydantic-settings<3.0,>=2.6
+Requires-Dist: python-multipart<1.0,>=0.0.18
+Requires-Dist: python-jose[cryptography]<4.0,>=3.3
+Requires-Dist: passlib[bcrypt]<2.0,>=1.7.4
+Requires-Dist: bcrypt<4.1,>=4.0
+Requires-Dist: celery[redis]<6.0,>=5.5
+Requires-Dist: flower<3.0,>=2.0
+Requires-Dist: redis[hiredis]<6.0,>=5.2
+Requires-Dist: httpx[http2]<1.0,>=0.28
+Requires-Dist: beautifulsoup4<5.0,>=4.12
+Requires-Dist: lxml<6.0,>=5.3
+Requires-Dist: playwright<2.0,>=1.49
+Requires-Dist: opensearch-py<4.0,>=2.7
+Requires-Dist: prometheus-client<1.0,>=0.21
+Requires-Dist: prometheus-fastapi-instrumentator<8.0,>=7.0
+Requires-Dist: structlog<26.0,>=24.4
+Requires-Dist: tenacity<10.0,>=9.0
+Requires-Dist: jinja2<4.0,>=3.1
+Requires-Dist: email-validator<3.0,>=2.2
+Requires-Dist: orjson<4.0,>=3.10
+Requires-Dist: opentelemetry-api<2.0,>=1.29
+Requires-Dist: opentelemetry-sdk<2.0,>=1.29
+Requires-Dist: opentelemetry-exporter-otlp-proto-grpc<2.0,>=1.29
+Requires-Dist: opentelemetry-instrumentation-fastapi<1.0,>=0.50b0
+Provides-Extra: dev
+Requires-Dist: pytest<9.0,>=8.3; extra == "dev"
+Requires-Dist: pytest-asyncio<1.0,>=0.25; extra == "dev"
+Requires-Dist: pytest-cov<7.0,>=6.0; extra == "dev"
+Requires-Dist: httpx<1.0,>=0.28; extra == "dev"
+Requires-Dist: respx<1.0,>=0.22; extra == "dev"
+Requires-Dist: ruff<1.0,>=0.8; extra == "dev"
+Requires-Dist: mypy<2.0,>=1.13; extra == "dev"
+Requires-Dist: locust<3.0,>=2.32; extra == "dev"

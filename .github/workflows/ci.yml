@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_USER: crawler, POSTGRES_PASSWORD: crawler, POSTGRES_DB: crawler_test}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U crawler -d crawler_test" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7.4-alpine
+        ports: ["6379:6379"]
+      opensearch:
+        image: opensearchproject/opensearch:2.19.1
+        env:
+          discovery.type: single-node
+          plugins.security.disabled: "true"
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+        ports: ["9200:9200"]
+    env:
+      SECRET_KEY: ci-secret-key-longer-than-thirty-two-characters
+      DATABASE_URL: postgresql+asyncpg://crawler:crawler@localhost:5432/crawler_test
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_BROKER_URL: redis://localhost:6379/1
+      CELERY_RESULT_BACKEND: redis://localhost:6379/2
+      OPENSEARCH_HOST: localhost
+      OPENSEARCH_PORT: 9200
+      OPENSEARCH_USE_SSL: false
+      OPENSEARCH_VERIFY_CERTS: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: playwright install --with-deps chromium
+      - run: alembic upgrade head
+      - run: ruff check app tests scripts
+      - run: pytest

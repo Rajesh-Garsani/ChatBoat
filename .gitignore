@@ -1,0 +1,13 @@
+.env
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.log
+.venv/
+postgres_data/
+opensearch_data/
+grafana_data/

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: crawler-api, namespace: atlas-crawler}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: crawler-api}}
+  template:
+    metadata: {labels: {app: crawler-api}}
+    spec:
+      containers:
+        - name: api
+          image: your-registry/atlas-crawler:1.0.0
+          command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          envFrom: [{secretRef: {name: crawler-secrets}}, {configMapRef: {name: crawler-config}}]
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health/ready, port: 8000}, initialDelaySeconds: 10, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /health/live, port: 8000}, initialDelaySeconds: 10, periodSeconds: 10}
+          resources: {requests: {cpu: 200m, memory: 256Mi}, limits: {cpu: "1", memory: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: crawler-api, namespace: atlas-crawler}
+spec:
+  selector: {app: crawler-api}
+  ports: [{port: 80, targetPort: 8000}]

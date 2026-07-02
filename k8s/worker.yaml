@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: crawler-worker, namespace: atlas-crawler}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: crawler-worker}}
+  template:
+    metadata: {labels: {app: crawler-worker}}
+    spec:
+      containers:
+        - name: worker
+          image: your-registry/atlas-crawler:1.0.0
+          command: ["celery", "-A", "app.tasks.celery_app:celery", "worker", "--loglevel=INFO", "--concurrency=8", "-Q", "crawl,maintenance"]
+          envFrom: [{secretRef: {name: crawler-secrets}}, {configMapRef: {name: crawler-config}}]
+          resources: {requests: {cpu: 500m, memory: 512Mi}, limits: {cpu: "2", memory: 2Gi}}
